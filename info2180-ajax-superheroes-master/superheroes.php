@@ -63,10 +63,33 @@ $superheroes = [
   ], 
 ];
 
-?>
+if (isset($_GET['query']) && $_GET['query'] !== ''):
+    $query = trim($_GET['query']);
+    
+    $nameKey = array_search($query, array_column($superheroes, 'name'));
+    $aliasKey = array_search($query, array_column($superheroes, 'alias'));
+    
+    if ($nameKey !== false):
+        $found = $superheroes[$nameKey];
+    elseif ($aliasKey !== false):
+        $found = $superheroes[$aliasKey];
+    else:
+        $found = null;
+    endif;
+    
+    if ($found): ?>
+        <h3><?= $found['alias']; ?></h3>
+        <h4>A.K.A <?= $found['name']; ?></h4>
+        <br />
+        <p><?= $found['biography']; ?></p>
+    <?php else: ?>
+        <p class="not-found">SUPERHERO NOT FOUND</p>
+    <?php endif;
 
-<ul>
-<?php foreach ($superheroes as $superhero): ?>
-  <li><?= $superhero['alias']; ?></li>
-<?php endforeach; ?>
-</ul>
+else: ?>
+    <ul>
+    <?php foreach ($superheroes as $superhero): ?>
+        <li><?= $superhero['alias']; ?></li>
+    <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
